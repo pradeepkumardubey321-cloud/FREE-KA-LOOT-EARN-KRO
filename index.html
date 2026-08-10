@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarnZone Rewards</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#111827;
+    padding-bottom:80px;
+}
+
+button,input,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    margin:auto;
+    padding:15px;
+}
+
+/* LOGIN */
+
+.login{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+}
+
+.login-box{
+    background:white;
+    width:100%;
+    max-width:430px;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 20px 60px #0005;
+}
+
+.logo{
+    width:75px;
+    height:75px;
+    border-radius:22px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    font-size:38px;
+    font-weight:bold;
+}
+
+.login-box h1{
+    text-align:center;
+    margin:15px 0 5px;
+}
+
+.input{
+    width:100%;
+    padding:13px;
+    margin:7px 0;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+}
+
+.btn{
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+.green{
+    background:#16a34a;
+}
+
+.orange{
+    background:#f59e0b;
+    color:#111;
+}
+
+.red{
+    background:#dc2626;
+}
+
+.dark{
+    background:#111827;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    padding:20px;
+    border-radius:0 0 28px 28px;
+}
+
+.header-inner{
+    max-width:700px;
+    margin:auto;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* PAGE */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    padding:18px;
+    margin-bottom:15px;
+    border-radius:20px;
+    box-shadow:0 4px 18px #00000010;
+}
+
+.balance{
+    font-size:40px;
+    font-weight:bold;
+    margin:10px 0 15px;
+}
+
+.balance-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.balance-buttons button{
+    border:0;
+    padding:12px;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.stat{
+    background:#f8fafc;
+    padding:14px;
+    border-radius:14px;
+}
+
+.stat small{
+    color:#667085;
+}
+
+.stat strong{
+    display:block;
+    font-size:21px;
+    margin-top:5px;
+}
+
+/* TASK */
+
+.task{
+    border:1px solid #e5e7eb;
+    padding:15px;
+    border-radius:15px;
+    margin-top:10px;
+}
+
+.task-top{
+    display:flex;
+    justify-content:space-between;
+}
+
+.reward{
+    color:#16a34a;
+    font-weight:bold;
+}
+
+.muted{
+    color:#667085;
+    font-size:13px;
+    line-height:1.5;
+}
+
+/* PROGRESS */
+
+.progress{
+    height:9px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.progress-bar{
+    width:0;
+    height:100%;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+}
+
+/* LEADERBOARD */
+
+.leader{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid #eee;
+}
+
+.leader-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.rank{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#eef2ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.leader-money{
+    color:#16a34a;
+    font-weight:bold;
+}
+
+/* NAV */
+
+.nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:72px;
+    background:white;
+    box-shadow:0 -4px 20px #0002;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:100;
+}
+
+.nav button{
+    border:0;
+    background:none;
+    color:#667085;
+    font-size:11px;
+}
+
+.nav span{
+    display:block;
+    font-size:21px;
+}
+
+.nav button.active{
+    color:#2563eb;
+    font-weight:bold;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:#0008;
+    display:none;
+    align-items:flex-end;
+    z-index:200;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.sheet{
+    background:white;
+    width:100%;
+    max-width:700px;
+    max-height:90vh;
+    overflow:auto;
+    margin:auto;
+    padding:22px;
+    border-radius:25px 25px 0 0;
+}
+
+.close{
+    float:right;
+    border:0;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+}
+
+.captcha{
+    background:#eef2ff;
+    border:2px dashed #6366f1;
+    padding:18px;
+    border-radius:14px;
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+    letter-spacing:6px;
+    margin:15px 0;
+}
+
+.option{
+    width:100%;
+    padding:13px;
+    margin:5px 0;
+    border:1px solid #ddd;
+    border-radius:12px;
+   
